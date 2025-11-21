@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Confeitaria Art & Sabor</title>
+  <style>
+    :root{
+      --bg:#faf4f4;
+      --header:#ffb6c1;
+      --accent:#e05a78;
+      --accent-dark:#c84b67;
+      --text:#333;
+      --card:#fff;
+      --radius:16px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);} 
+
+    header{
+      background:linear-gradient(90deg,var(--header),#ffd7df);
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    /* perfil */
+    .perfil{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .perfil img{
+      width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--accent-dark);
+    }
+    .perfil .info{
+      font-size:14px;
+    }
+
+    .logo{
+      display:flex;align-items:center;gap:12px;font-size:26px;font-weight:700;color:var(--accent-dark);
+    }
+    .logo img{
+      width:80px;height:80px;border-radius:var(--radius);object-fit:contain;
+    }
+
+    main{
+      max-width:1200px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:1fr 360px;gap:26px;
+    }
+
+    .menu-grid{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;
+    }
+
+    .card{
+      background:var(--card);padding:18px;border-radius:var(--radius);
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+      display:flex;flex-direction:column;gap:12px;
+      transition:0.2s;
+    }
+    .card:hover{transform:translateY(-4px);}
+
+    .card h4{color:var(--accent-dark);margin-bottom:4px;}
+    .desc{font-size:14px;color:#555;}
+    .price{font-weight:700;}
+
+    .btn{
+      background:var(--accent);color:#fff;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-size:14px;
+    }
+    .btn:hover{background:var(--accent-dark);} 
+
+    /* carrinho */
+    aside .cart{
+      position:sticky;top:20px;background:var(--card);padding:18px;border-radius:var(--radius);
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .cart-list{list-style:none;max-height:300px;overflow:auto;margin:10px 0;}
+    .cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eee;}
+    .small{font-size:13px;color:#777;}
+    .qty{display:flex;align-items:center;gap:6px;font-weight:600;}
+
+    input,textarea{
+      width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;font-size:14px;
+    }
+
+    @media(max-width:900px){
+      main{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaQAAAJSCAYAAACMb7GsAAAQAElEQVR4AezdBZw..."" alt="Logo" />
+    Art & Sabor
+  </div>
+
+  <div class="perfil">
+    <img src="https://i.imgur.com/0y8Ftya.jpeg" alt="Perfil" />
+    <div class="info">
+      <div><strong>Cliente</strong>: Visitante</div>
+      <div class="small">Bem-vindo(a) à confeitaria!</div>
+    </div>
+  </div>
+</header>
+
+<!-- Área de Cadastro -->
+<section id="cadastro" style="max-width:600px;margin:30px auto;background:white;padding:20px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,0.08);">
+  <h2 style="color:var(--accent-dark);margin-bottom:10px;">Criar Conta</h2>
+  <p class="small" style="margin-bottom:14px;">Faça seu cadastro para salvar pedidos e acessar promoções.</p>
+  <input placeholder="Nome completo" style="margin-bottom:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;">
+  <input placeholder="Email" style="margin-bottom:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;">
+  <input placeholder="Senha" type="password" style="margin-bottom:10px;width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;">
+  <button class="btn" style="width:100%;margin-top:6px;">Cadastrar</button>
+</section>
+
+<main>
+  <section>
+    <h2 style="color:var(--accent-dark); margin-bottom:12px">Cardápio</h2>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <aside>
+    <div class="cart">
+      <h3 style="color:var(--accent-dark)">Carrinho</h3>
+      <ul id="cartList" class="cart-list"></ul>
+      <div style="display:flex;justify-content:space-between;font-weight:700;margin-top:8px">
+        <span>Total</span><span id="totalPrice">R$ 0,00</span>
+      </div>
+
+      <div style="margin-top:12px;font-size:14px">Informações do Pedido</div>
+      <input id="nome" placeholder="Seu nome" style="margin-top:6px" />
+      <input id="fone" placeholder="Telefone" style="margin-top:6px" />
+      <textarea id="obs" rows="3" placeholder="Observações" style="margin-top:6px"></textarea>
+
+      <button class="btn" id="placeOrder" style="margin-top:10px;width:100%">Finalizar Pedido</button>
+      <div id="orderMsg" style="margin-top:10px;color:green;font-weight:600;display:none"></div>
+    </div>
+  </aside>
+</main>
+
+<script>
+  const produtos=[
+    {id:1,nome:'Bolo de Chocolate',desc:'Cobertura cremosa de ganache',preco:20},
+    {id:2,nome:'Brigadeiro Gourmet',desc:'Brigadeiro macio e intenso',preco:4},
+    {id:3,nome:'Torta de Limão',desc:'Recheio leve e azedinho',preco:18},
+    {id:4,nome:'Cupcake Red Velvet',desc:'Com cobertura de cream cheese',preco:7.5},
+    {id:5,nome:'Pão de Mel',desc:'Recheado com doce de leite',preco:6},
+    {id:6,nome:'Caixa Sortida',desc:'6 unidades de mini doces',preco:28}
+  ];
+
+  const cart={};
+
+  const menuGrid=document.getElementById('menuGrid');
+  const cartList=document.getElementById('cartList');
+  const totalPrice=document.getElementById('totalPrice');
+
+  function format(v){return 'R$ '+v.toFixed(2).replace('.',',');}
+
+  function renderMenu(){
+    produtos.forEach(p=>{
+      const el=document.createElement('div');
+      el.className='card';
+      el.innerHTML=`
+        <h4>${p.nome}</h4>
+        <div class="desc">${p.desc}</div>
+        <div class="price">${format(p.preco)}</div>
+        <button class="btn" onclick="add(${p.id})">Adicionar</button>
+      `;
+      menuGrid.appendChild(el);
+    })
+  }
+
+  function add(id){
+    const p=produtos.find(x=>x.id===id);
+    if(!cart[id]) cart[id]={...p,qty:0};
+    cart[id].qty++;
+    renderCart();
+  }
+
+  function change(id,d){
+    if(!cart[id])return;
+    cart[id].qty+=d;
+    if(cart[id].qty<=0) delete cart[id];
+    renderCart();
+  }
+
+  function renderCart(){
+    cartList.innerHTML='';
+    let total=0;
+    const keys=Object.keys(cart);
+    if(keys.length===0){cartList.innerHTML='<li class="small">Carrinho vazio</li>'}
+    keys.forEach(k=>{
+      const it=cart[k];
+      total+=it.preco*it.qty;
+      const li=document.createElement('li');
+      li.className='cart-item';
+      li.innerHTML=`
+        <div>
+          <div>${it.nome}</div>
+          <div class="small">${format(it.preco)} x ${it.qty}</div>
+        </div>
+        <div class="qty">
+          <button class="btn" style="padding:4px 10px" onclick="change(${it.id},-1)">-</button>
+          ${it.qty}
+          <button class="btn" style="padding:4px 10px" onclick="change(${it.id},1)">+</button>
+        </div>
+      `;
+      cartList.appendChild(li);
+    })
+    totalPrice.textContent=format(total);
+  }
+
+  document.getElementById('placeOrder').onclick=()=>{
+    const nome=document.getElementById('nome').value.trim();
+    const fone=document.getElementById('fone').value.trim();
+    if(!nome||!fone){alert('Preencha nome e telefone!');return;}
+    document.getElementById('orderMsg').style.display='block';
+    document.getElementById('orderMsg').textContent='Pedido registrado (simulado)!';
+  }
+
+  renderMenu();renderCart();
+</script>
+
+</body>
+</html>
